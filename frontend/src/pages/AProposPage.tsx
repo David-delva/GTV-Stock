@@ -1,0 +1,111 @@
+import { useEffect, useState, type ReactNode } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { Link } from "react-router-dom";
+import { FileText, FolderOpen } from "lucide-react";
+import { aProposApi } from "@/api/endpoints";
+import { messageErreur } from "@/api/client";
+import { useAuth } from "@/auth/AuthContext";
+import { Chargement, EnTetePage, MessageErreur } from "@/components/Feedback";
+import { useToast } from "@/components/Toast";
+import { bureau } from "@/lib/bureau";
+import { formatDateHeure, formatTaille } from "@/lib/format";
+import { telecharger } from "@/lib/telecharger";
+
+function Ligne({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div className="flex justify-between gap-6 border-b border-slate-100 py-2 text-sm last:border-0">
+      <span className="text-slate-500">{label}</span>
+      <span className="break-all text-right font-medium text-slate-800">{children}</span>
+    </div>
+  );
+}
+
+export function AProposPage() {
+  const { estAdmin } = useAuth();
+  const toast = useToast();
+  const { data, isLoading, error } = useQuery({ queryKey: ["a-propos"], queryFn: aProposApi.lire });
+  const [webview2, setWebview2] = useState<string | null>(null);
+
+  useEffect(() => {
+    void bureau.versionWebView2().then(setWebview2);
+  }, []);
+
+  const ouvrirDossier = async () => {
+    if (!(await bureau.ouvrirDossierDonnees())) toast.info("Disponible uniquement dans l'application installée.");
+  };
+
+  const journalTechnique = async () => {
+    try {
+      await telecharger("/a-propos/journal-technique", {}, "gtvstock.log");
+    } catch (e) {
+      toast.erreur(messageErreur(e));
+    }
+  };
+
+  if (isLoading) return <Chargement />;
+  if (error) return <MessageErreur message={messageErreur(error)} />;
+  if (!data) return null;
+
+  return (
+    <div className="mx-auto max-w-3xl">
+      <EnTetePage titre="À propos" />
+
+      <div className="card mb-5 flex items-center gap-5 p-6">
+        <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-brand-800 text-xl font-black text-white">
+          GTV
+        </div>
+        <div>
+          <h2 className="text-xl font-bold text-brand-900">
+            {data.application} <span className="text-base font-medium text-slate-500">version {data.version}</span>
+          </h2>
+          <p className="text-sm text-slate-500">Gestion du matériel du service magasin — Gabon Télévision.</p>
+          <p className="mt-1 text-xs text-slate-400">
+            Fonctionne entièrement sur ce poste : aucune connexion Internet n'est nécessaire.
+          </p>
+        </div>
+      </div>
+
+      <div className="card mb-5 p-5">
+        <div className="mb-2 flex items-center justify-between">
+          <h3 className="font-semibold text-brand-900">Données</h3>
+          {bureau.disponible() && (
+            <button type="button" className="btn-secondary btn-sm" onClick={ouvrirDossier}>
+              <FolderOpen className="h-4 w-4" /> Ouvrir le dossier des données
+            </button>
+          )}
+        </div>
+        <Ligne label="Dossier des données">{data.dossier_donnees}</Ligne>
+        <Ligne label="Base de données">{formatTaille(data.taille_base)}</Ligne>
+        <Ligne label="Photos">
+          {data.nb_photos} ({formatTaille(data.taille_photos)})
+        </Ligne>
+        <Ligne label="Dernière sauvegarde">
+          {data.derniere_sauvegarde ? formatDateHeure(data.derniere_sauvegarde) : "Aucune"}
+          {estAdmin && (
+            <Link to="/sauvegardes" className="ml-2 font-normal text-brand-700 hover:underline">
+              Gérer
+            </Link>
+          )}
+        </Ligne>
+        <Ligne label="Sauvegardes conservées">{data.nb_sauvegardes}</Ligne>
+      </div>
+
+      <div className="card p-5">
+        <div className="mb-2 flex items-center justify-between">
+          <h3 className="font-semibold text-brand-900">Informations techniques</h3>
+          {estAdmin && (
+            <button type="button" className="btn-secondary btn-sm" onClick={journalTechnique}>
+              <FileText className="h-4 w-4" /> Journal technique
+            </button>
+          )}
+        </div>
+        <Ligne label="Interface">{__APP_VERSION__}</Ligne>
+        <Ligne label="Mode">{data.mode === "exe" ? "Application installée" : "Développement"}</Ligne>
+        <Ligne label="Python">{data.python}</Ligne>
+        <Ligne label="SQLite">{data.sqlite}</Ligne>
+        <Ligne label="Microsoft Edge WebView2">{webview2 ?? "—"}</Ligne>
+        <Ligne label="Journal technique">{data.fichier_journal}</Ligne>
+      </div>
+    </div>
+  );
+}

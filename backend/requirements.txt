@@ -1,0 +1,22 @@
+# Dépendances backend GTV Stock — versions épinglées (Python 3.12)
+fastapi==0.168.3
+starlette==1.10.0
+uvicorn==0.58.0
+sqlalchemy==2.1.10
+pydantic==2.14.4
+pydantic-settings==2.16.4
+pyjwt==2.15.1
+bcrypt==5.1.0
+tzdata==2026.6
+# Exports Excel (v1.1)
+openpyxl==3.1.5
+et-xmlfile==2.0.0
+pywebview==6.2.1
+pythonnet==3.2.1
+# Outils de build / icône
+pyinstaller==6.22.3
+pillow==13.0.0
+# Tests
+pytest==9.2.0
+httpx==0.29.0
+httpx2==2.18.1
