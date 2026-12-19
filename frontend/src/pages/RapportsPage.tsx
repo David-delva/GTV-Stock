@@ -11,7 +11,8 @@ import { aujourdhui, dureeLisible, formatDate, formatDateHeure } from "@/lib/for
 import { telecharger } from "@/lib/telecharger";
 import type { Rapport } from "@/types";
 
-const COULEURS = ["#1b3772", "#f59e0b", "#10b981", "#ef4444", "#6366f1", "#0ea5e9", "#a855f7", "#64748b", "#14b8a6", "#f97316"];
+// Série de couleurs des graphiques : bleus de la charte GTV d'abord, puis teintes distinctes
+const COULEURS = ["#3d55a5", "#7bb2e0", "#10b981", "#e0353c", "#f59e0b", "#2f4389", "#14b8a6", "#677285", "#a855f7", "#f97316"];
 
 function Indicateur({ titre, valeur, rouge = false }: { titre: string; valeur: string | number; rouge?: boolean }) {
   return (
@@ -66,7 +67,7 @@ function RapportImprimable({ data }: { data: Rapport }) {
     <div className="font-sans text-[10pt] text-black">
       <header className="flex items-start justify-between border-b-2 border-black pb-3">
         <div>
-          <div className="text-[13pt] font-bold">Gabon Télévision — Service magasin</div>
+          <div className="text-[13pt] font-bold">Gabon Télévision · Service magasin</div>
           <div className="text-[16pt] font-bold">Rapport d'activité du matériel</div>
           <div>
             Période du {formatDate(data.date_debut)} au {formatDate(data.date_fin)}
@@ -216,10 +217,10 @@ export function RapportsPage() {
                       formatter={(v: number) => [v, "Sorties"]}
                       labelFormatter={(ref: string) => {
                         const m = data.top_materiels.find((x) => x.reference === ref);
-                        return m ? `${m.reference} — ${m.designation}` : ref;
+                        return m ? `${m.reference} · ${m.designation}` : ref;
                       }}
                     />
-                    <Bar dataKey="nb_sorties" name="Sorties" fill="#1b3772" radius={[0, 4, 4, 0]} />
+                    <Bar dataKey="nb_sorties" name="Sorties" fill="#3d55a5" radius={[0, 4, 4, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>

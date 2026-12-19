@@ -51,8 +51,8 @@ export function MaterielNouveauPage() {
             const nbPhotos = photos.length - echecs;
             toast.succes(
               nbPhotos > 0
-                ? `Matériel « ${m.reference} » créé avec ${nbPhotos} photo(s) — code-barre ${m.code_barre ?? "—"}.`
-                : `Matériel « ${m.reference} » créé — code-barre ${m.code_barre ?? "—"}.`,
+                ? `Matériel « ${m.reference} » créé avec ${nbPhotos} photo(s). Code-barre ${m.code_barre ?? "—"}.`
+                : `Matériel « ${m.reference} » créé. Code-barre ${m.code_barre ?? "—"}.`,
             );
             // Ouvre directement l'impression de l'étiquette code-barre
             navigate(`/materiels/${m.id}?etiquette=1`, { replace: true });

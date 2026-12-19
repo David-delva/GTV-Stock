@@ -24,16 +24,17 @@ export function Modal({ ouvert, titre, onFermer, children, pied, largeur = "md" 
 
   if (!ouvert) return null;
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4" onMouseDown={onFermer}>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-brand-950/60 p-4" onMouseDown={onFermer}>
       <div
         role="dialog"
         aria-modal="true"
         aria-label={titre}
-        className={`card flex max-h-[90vh] w-full flex-col ${LARGEURS[largeur]}`}
+        className={`card flex max-h-[90vh] w-full flex-col overflow-hidden shadow-2xl ${LARGEURS[largeur]}`}
         onMouseDown={(e) => e.stopPropagation()}
       >
+        <div className="filet-gtv h-1 shrink-0" />
         <div className="flex items-center justify-between border-b border-slate-200 px-5 py-3">
-          <h2 className="text-lg font-semibold text-brand-900">{titre}</h2>
+          <h2 className="text-xl font-semibold">{titre}</h2>
           <button type="button" className="btn-ghost p-1.5" onClick={onFermer} aria-label="Fermer">
             <X className="h-5 w-5" />
           </button>

@@ -211,7 +211,7 @@ export function UtilisateursPage() {
 
       <Modal
         ouvert={cibleMdp !== null}
-        titre={`Mot de passe — ${cibleMdp?.nom_complet ?? ""}`}
+        titre={`Mot de passe de ${cibleMdp?.nom_complet ?? ""}`}
         onFermer={() => {
           setCibleMdp(null);
           setNouveauMdp("");

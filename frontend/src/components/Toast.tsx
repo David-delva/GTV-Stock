@@ -72,7 +72,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
           <div
             key={t.id}
             role="status"
-            className={`pointer-events-auto flex items-start gap-3 rounded-lg border p-3 text-sm shadow-lg ${STYLES[t.type]}`}
+            className={`pointer-events-auto flex items-start gap-3 rounded border border-l-4 p-3 text-sm shadow-lg ${STYLES[t.type]}`}
           >
             {ICONES[t.type]}
             <div className="flex-1">

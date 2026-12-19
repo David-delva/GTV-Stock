@@ -64,7 +64,7 @@ export function SelecteurImages({ fichiers, onChange, maximum = NB_MAX_IMAGES, d
         <ImagePlus className="h-7 w-7 text-slate-400" />
         <span className="font-medium text-slate-600">Ajouter des photos</span>
         <span className="text-xs text-slate-400">
-          Cliquez ou glissez vos images ici — JPEG, PNG ou WebP, 5 Mo max, {maximum} max
+          Cliquez ou glissez vos images ici (JPEG, PNG ou WebP, 5 Mo max, {maximum} max)
         </span>
         <input
           ref={champ}

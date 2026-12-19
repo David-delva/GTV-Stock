@@ -179,7 +179,7 @@ export function InventaireSessionPage() {
           <>
             Démarré le {formatDateHeure(data.debut)}
             {data.observateur ? ` par ${data.observateur}` : ""}
-            {data.fin ? ` — clôturé le ${formatDateHeure(data.fin)}` : " — en cours"}
+            {data.fin ? `, clôturé le ${formatDateHeure(data.fin)}` : ", en cours"}
           </>
         }
         actions={

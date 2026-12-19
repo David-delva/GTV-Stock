@@ -1,4 +1,8 @@
-"""Génère assets/icon.ico (logo GTV Stock) avec Pillow, s'il est absent.
+"""Génère assets/icon.ico (icône de l'exe) et frontend/public/favicon.ico à partir du logo GTV.
+
+Le logo officiel (frontend/public/images/Logo_GabonTV.png) est posé sur un carré blanc aux
+angles arrondis, pour rester lisible sur une barre des tâches sombre. Sans le logo, une icône
+de secours « GTV » est dessinée.
 
 Usage : python assets/generate_icon.py [--force]
 """
@@ -9,9 +13,13 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
-ICON_PATH = Path(__file__).resolve().parent / "icon.ico"
-BLEU_FONCE = (15, 38, 84, 255)
-ORANGE = (245, 158, 11, 255)
+RACINE = Path(__file__).resolve().parent.parent
+ICON_PATH = RACINE / "assets" / "icon.ico"
+FAVICON_PATH = RACINE / "frontend" / "public" / "favicon.ico"
+LOGO_PATH = RACINE / "frontend" / "public" / "images" / "Logo_GabonTV.png"
+TAILLES = [(16, 16), (24, 24), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)]
+
+BLEU_GTV = (61, 85, 165, 255)
 BLANC = (255, 255, 255, 255)
 
 
@@ -25,25 +33,30 @@ def _police(taille: int) -> ImageFont.ImageFont:
     return ImageFont.load_default(size=taille)
 
 
-def dessiner(taille: int = 256) -> Image.Image:
+def _fond(taille: int, couleur: tuple[int, int, int, int]) -> Image.Image:
     img = Image.new("RGBA", (taille, taille), (0, 0, 0, 0))
+    ImageDraw.Draw(img).rounded_rectangle((0, 0, taille - 1, taille - 1), radius=taille // 6, fill=couleur)
+    return img
+
+
+def dessiner_depuis_logo(taille: int = 256) -> Image.Image:
+    img = _fond(taille, BLANC)
+    logo = Image.open(LOGO_PATH).convert("RGBA")
+    logo = logo.crop(logo.getbbox())  # retire les marges transparentes
+    cote = int(taille * 0.84)
+    logo.thumbnail((cote, cote), Image.Resampling.LANCZOS)
+    img.alpha_composite(logo, ((taille - logo.width) // 2, (taille - logo.height) // 2))
+    return img
+
+
+def dessiner_secours(taille: int = 256) -> Image.Image:
+    img = _fond(taille, BLEU_GTV)
     d = ImageDraw.Draw(img)
-    rayon = taille // 6
-    d.rounded_rectangle((0, 0, taille - 1, taille - 1), radius=rayon, fill=BLEU_FONCE)
-    # Bandeau orange en bas (rappel "étiquette de stock")
-    h = taille // 7
-    d.rounded_rectangle(
-        (taille // 8, taille - h - taille // 8, taille - taille // 8, taille - taille // 8),
-        radius=h // 2,
-        fill=ORANGE,
-    )
     police = _police(int(taille * 0.36))
-    texte = "GTV"
-    boite = d.textbbox((0, 0), texte, font=police)
-    lw, lh = boite[2] - boite[0], boite[3] - boite[1]
-    x = (taille - lw) / 2 - boite[0]
-    y = (taille - lh) / 2 - boite[1] - taille * 0.08
-    d.text((x, y), texte, font=police, fill=BLANC)
+    boite = d.textbbox((0, 0), "GTV", font=police)
+    x = (taille - (boite[2] - boite[0])) / 2 - boite[0]
+    y = (taille - (boite[3] - boite[1])) / 2 - boite[1]
+    d.text((x, y), "GTV", font=police, fill=BLANC)
     return img
 
 
@@ -51,9 +64,10 @@ def generer(force: bool = False) -> Path:
     if ICON_PATH.exists() and not force:
         print(f"Icône déjà présente : {ICON_PATH}")
         return ICON_PATH
-    img = dessiner(256)
-    img.save(ICON_PATH, format="ICO", sizes=[(16, 16), (24, 24), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)])
-    print(f"Icône générée : {ICON_PATH}")
+    img = dessiner_depuis_logo(256) if LOGO_PATH.exists() else dessiner_secours(256)
+    for chemin in (ICON_PATH, FAVICON_PATH):
+        img.save(chemin, format="ICO", sizes=TAILLES)
+        print(f"Icône générée : {chemin}")
     return ICON_PATH
 
 

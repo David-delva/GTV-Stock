@@ -5,6 +5,14 @@ import axios from "axios";
 import App from "./App";
 import { AuthProvider } from "@/auth/AuthContext";
 import { ToastProvider } from "@/components/Toast";
+// Polices embarquées (sous-ensemble latin : accents français compris), aucun CDN
+import "@fontsource/barlow/latin-400.css";
+import "@fontsource/barlow/latin-500.css";
+import "@fontsource/barlow/latin-600.css";
+import "@fontsource/barlow/latin-700.css";
+import "@fontsource/barlow-condensed/latin-500.css";
+import "@fontsource/barlow-condensed/latin-600.css";
+import "@fontsource/barlow-condensed/latin-700.css";
 import "./index.css";
 
 const queryClient = new QueryClient({

@@ -8,6 +8,7 @@ import { lireMotifDeconnexion, MESSAGES_DECONNEXION, useAuth } from "@/auth/Auth
 import { messageErreur } from "@/api/client";
 import { Champ } from "@/components/Champ";
 import { MessageErreur } from "@/components/Feedback";
+import { CartoucheLogo, IMAGES_GTV } from "@/components/LogoGTV";
 
 const schema = z.object({
   email: z.string().trim().min(1, "L'adresse e-mail est obligatoire.").email("Adresse e-mail invalide."),
@@ -39,46 +40,74 @@ export function LoginPage() {
   };
 
   return (
-    <div className="flex min-h-full items-center justify-center bg-gradient-to-br from-brand-950 via-brand-900 to-brand-700 p-6">
-      <div className="w-full max-w-sm">
-        <div className="mb-8 text-center">
-          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-white shadow-lg">
-            <span className="text-xl font-black text-brand-800">GTV</span>
+    <div className="relative flex min-h-full overflow-hidden bg-brand-950">
+      {/* Plateau du journal télévisé, assombri pour garder le texte lisible */}
+      <img src={IMAGES_GTV.plateau} alt="" className="absolute inset-0 h-full w-full object-cover" draggable={false} />
+      <div
+        className="absolute inset-0"
+        style={{
+          background:
+            "linear-gradient(90deg, rgb(var(--p-bleu-950) / 0.94) 0%, rgb(var(--p-bleu-950) / 0.82) 45%, rgb(var(--p-bleu-900) / 0.45) 100%)",
+        }}
+      />
+      <div className="filet-gtv absolute inset-x-0 top-0 h-1" />
+
+      <div className="relative mx-auto flex w-full max-w-6xl items-center justify-between gap-12 px-10 py-10">
+        <div className="hidden max-w-md lg:block">
+          <CartoucheLogo taille="lg" />
+          <h1 className="mt-8 font-display text-6xl font-bold uppercase leading-none tracking-wide text-white">GTV Stock</h1>
+          <p className="mt-4 text-lg text-brand-100">
+            Gestion du matériel du service magasin : caméras, son, éclairage, régie et informatique.
+          </p>
+          <div className="mt-10 flex items-center gap-3 text-sm text-ciel-300">
+            <span className="h-px w-10 bg-ciel-400" aria-hidden />
+            Gabon Télévision
           </div>
-          <h1 className="text-2xl font-bold text-white">GTV Stock</h1>
-          <p className="mt-1 text-sm text-brand-200">Gestion du matériel — Service magasin</p>
         </div>
-        <form onSubmit={handleSubmit(onSubmit)} className="card space-y-4 p-6" noValidate>
-          <h2 className="text-lg font-semibold text-brand-900">Connexion</h2>
-          {motif && !erreur && (
-            <div className="flex items-start gap-2 rounded-lg border border-brand-200 bg-brand-50 p-3 text-sm text-brand-800">
-              <Info className="mt-0.5 h-4 w-4 shrink-0" /> {MESSAGES_DECONNEXION[motif]}
+
+        <div className="mx-auto w-full max-w-sm lg:mx-0">
+          <div className="mb-6 flex items-center gap-3 lg:hidden">
+            <CartoucheLogo />
+            <span className="font-display text-3xl font-bold uppercase tracking-wide text-white">GTV Stock</span>
+          </div>
+          <form onSubmit={handleSubmit(onSubmit)} className="card overflow-hidden" noValidate>
+            <div className="filet-gtv h-1" />
+            <div className="space-y-4 p-7">
+              <div>
+                <h2 className="text-2xl font-bold uppercase tracking-wide">Connexion</h2>
+                <p className="text-sm text-slate-500">Identifiez-vous avec votre compte magasin.</p>
+              </div>
+              {motif && !erreur && (
+                <div className="flex items-start gap-2 rounded border-l-4 border-brand-500 bg-brand-50 p-3 text-sm text-brand-800">
+                  <Info className="mt-0.5 h-4 w-4 shrink-0" /> {MESSAGES_DECONNEXION[motif]}
+                </div>
+              )}
+              {erreur && <MessageErreur message={erreur} />}
+              <Champ label="Adresse e-mail" erreur={errors.email?.message}>
+                <input
+                  type="email"
+                  autoFocus
+                  autoComplete="username"
+                  className={`input ${errors.email ? "input-error" : ""}`}
+                  placeholder="prenom.nom@gtv.ga"
+                  {...register("email")}
+                />
+              </Champ>
+              <Champ label="Mot de passe" erreur={errors.password?.message}>
+                <input
+                  type="password"
+                  autoComplete="current-password"
+                  className={`input ${errors.password ? "input-error" : ""}`}
+                  {...register("password")}
+                />
+              </Champ>
+              <button type="submit" className="btn-primary w-full" disabled={isSubmitting}>
+                <LogIn className="h-4 w-4" />
+                {isSubmitting ? "Connexion…" : "Se connecter"}
+              </button>
             </div>
-          )}
-          {erreur && <MessageErreur message={erreur} />}
-          <Champ label="Adresse e-mail" erreur={errors.email?.message}>
-            <input
-              type="email"
-              autoFocus
-              autoComplete="username"
-              className={`input ${errors.email ? "input-error" : ""}`}
-              placeholder="prenom.nom@gtv.ga"
-              {...register("email")}
-            />
-          </Champ>
-          <Champ label="Mot de passe" erreur={errors.password?.message}>
-            <input
-              type="password"
-              autoComplete="current-password"
-              className={`input ${errors.password ? "input-error" : ""}`}
-              {...register("password")}
-            />
-          </Champ>
-          <button type="submit" className="btn-primary w-full" disabled={isSubmitting}>
-            <LogIn className="h-4 w-4" />
-            {isSubmitting ? "Connexion…" : "Se connecter"}
-          </button>
-        </form>
+          </form>
+        </div>
       </div>
     </div>
   );

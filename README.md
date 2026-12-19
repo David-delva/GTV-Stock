@@ -1,15 +1,15 @@
 # GTV Stock
 
 Application de bureau Windows pour gérer le matériel du service magasin de Gabon Télévision :
-catalogue (caméras, son, éclairage, vidéo, informatique, outillage…), **sorties et retours** de
-matériel prêté aux équipes, **retards**, tableau de bord et rapports.
+catalogue (caméras, son, éclairage, vidéo, informatique, outillage…), sorties et retours de
+matériel prêté aux équipes, retards, tableau de bord et rapports.
 
-Elle est livrée en **un seul fichier `GTVStock.exe`**. Un double-clic ouvre une fenêtre native,
+Elle est livrée en un seul fichier, `GTVStock.exe`. Un double-clic ouvre une fenêtre native,
 sans navigateur. Le poste n'a besoin ni de Python, ni de Node.js, ni de base de données à installer.
-Un **installateur Windows** est aussi proposé (`GTVStock-Setup-1.1.0.exe`) : démarrage plus rapide,
+Un installateur Windows est aussi proposé (`GTVStock-Setup-1.1.0.exe`) : démarrage plus rapide,
 raccourcis et désinstallation.
 
-Version **1.1.0** : sauvegardes automatiques, journal d'activité, sécurité des comptes, exports
+La version 1.1.0 ajoute : sauvegardes automatiques, journal d'activité, sécurité des comptes, exports
 Excel, bon de sortie imprimable, inventaire par scan, alertes de retard, date de sortie saisissable.
 
 ---
@@ -33,13 +33,13 @@ Deux façons d'installer, au choix :
   rapide (3 à 6 s) car rien n'est décompressé. La désinstallation (Paramètres > Applications)
   **ne supprime pas les données**.
 - **Exe unique** : copier `GTVStock.exe` où vous voulez et double-cliquer. Chaque lancement prend
-  quelques secondes de plus (environ 7 à 10 s) : l'exécutable décompresse ses composants dans un
-  dossier temporaire. C'est normal.
+  environ 7 à 10 s, car l'exécutable décompresse d'abord ses composants dans un dossier
+  temporaire.
 
 Les deux versions utilisent les mêmes données. Une seule instance peut être ouverte à la fois : un
 second double-clic affiche « GTV Stock est déjà ouverte ».
 
-La version installée est visible dans la page **À propos** (lien en bas du menu) et dans
+La version installée est visible dans la page À propos (lien en bas du menu) et dans
 Propriétés > Détails de l'exe.
 
 ### Compte par défaut
@@ -63,7 +63,7 @@ Propriétés > Détails de l'exe.
   l'explique sur la page de connexion.
 
 ### Où sont les données ?
-Toutes les données sont dans **`%APPDATA%\GTVStock\`**, par exemple
+Toutes les données sont dans `%APPDATA%\GTVStock\`, par exemple
 `C:\Users\<nom>\AppData\Roaming\GTVStock\` :
 
 | Fichier / dossier | Rôle |
@@ -81,7 +81,7 @@ ouvre ce dossier dans l'Explorateur.
 
 ### Sauvegardes (Administration > Sauvegardes, admin)
 - **Automatique** : une sauvegarde est faite environ 20 s après le démarrage si la dernière a plus
-  de 24 h, puis vérifiée toutes les heures tant que l'application reste ouverte. Les **30** plus
+  de 24 h, puis vérifiée toutes les heures tant que l'application reste ouverte. Les 30 plus
   récentes sont conservées.
 - **Manuelle** : bouton « Sauvegarder maintenant ». Les sauvegardes manuelles ne sont jamais
   supprimées automatiquement.
@@ -90,7 +90,7 @@ ouvre ce dossier dans l'Explorateur.
 - **Exporter** : copie la sauvegarde où vous voulez (clé USB, disque réseau). À faire
   régulièrement : une sauvegarde restée sur le poste ne protège pas contre une panne du disque.
 - **Restaurer** (depuis la liste ou depuis un fichier `.zip`) : il faut taper `RESTAURER` pour
-  confirmer. Une sauvegarde **de sécurité** de l'état actuel est faite avant. Toutes les sessions
+  confirmer. Une sauvegarde de sécurité de l'état actuel est faite avant. Toutes les sessions
   sont ensuite fermées et chacun doit se reconnecter. Une sauvegarde d'une version plus ancienne
   est mise à jour automatiquement.
 
@@ -113,17 +113,17 @@ Les emprunteurs (journalistes, cadreurs, techniciens) n'ont pas de compte. Ils s
 enregistrés dans l'onglet Emprunteurs.
 
 ### Références et étiquettes code-barre
-- Chaque catégorie a un **préfixe** : CAM, SON, ECL, VID, INF, MAC, OUT, TRA, CON. On les gère
+- Chaque catégorie a un préfixe : CAM, SON, ECL, VID, INF, MAC, OUT, TRA, CON. On les gère
   depuis Matériel, bouton « Catégories ».
-- Un nouveau matériel reçoit automatiquement la **référence suivante de sa série** : `GTV-CAM-016`,
+- Un nouveau matériel reçoit automatiquement la référence suivante de sa série : `GTV-CAM-016`,
   `GTV-SON-004`… Le matériel sans catégorie reçoit `GTV-GEN-…`. On peut aussi saisir une référence à
   la main. Les références sont uniques.
-- Il reçoit aussi automatiquement un **code-barre EAN-13** (13 chiffres commençant par `20`), sauf si
+- Il reçoit aussi automatiquement un code-barre EAN-13 (13 chiffres commençant par `20`), sauf si
   un code est saisi. Après la création, la fenêtre d'impression de l'étiquette s'ouvre.
 - Pour imprimer une étiquette plus tard : fiche du matériel, bouton « Étiquette ». Pour imprimer
   toutes les étiquettes de la page affichée : liste Matériel, bouton « Étiquettes de la page ».
-- Deux formats d'étiquette sont proposés : étiquette **50 × 30 mm** pour une imprimante d'étiquettes, ou
-  **planche A4 de 24 étiquettes 70 × 37 mm**. Choisissez le nombre d'exemplaires. Dans la fenêtre
+- Deux formats d'étiquette sont proposés : étiquette 50 × 30 mm pour une imprimante d'étiquettes, ou
+  planche A4 de 24 étiquettes 70 × 37 mm. Choisissez le nombre d'exemplaires. Dans la fenêtre
   d'impression, réglez l'échelle sur 100 % et désactivez les en-têtes et pieds de page.
 - Un matériel ancien sans code-barre : bouton « Générer un code-barre » sur sa fiche.
 
@@ -150,16 +150,16 @@ accepte aussi le scan, tout comme l'inventaire.
 2. Scannez chaque matériel présent : le champ garde le focus et un bip confirme le pointage.
    Choisissez avant l'état constaté si le matériel n'est pas en bon état. Un double scan est
    ignoré, et un pointage erroné peut être annulé.
-3. « Clôturer » : le matériel non scanné est noté **manquant**, sauf le matériel en prêt, qui est
-   attendu absent. Le rapport indique les manquants et les **écarts** : matériel trouvé alors qu'il
+3. « Clôturer » : le matériel non scanné est noté manquant, sauf le matériel en prêt, qui est
+   attendu absent. Le rapport indique les manquants et les écarts : matériel trouvé alors qu'il
    est censé être en prêt, ou trouvé endommagé ou en panne alors qu'il est noté disponible.
 4. Le rapport s'exporte en Excel.
 
 ### Exports et rapports
-- Bouton **Excel** sur les pages Matériel, Mouvements et Rapports. L'export reprend les filtres
+- Bouton « Excel » sur les pages Matériel, Mouvements et Rapports. L'export reprend les filtres
   affichés. Le rapport Excel contient 5 onglets : Synthèse, Matériels, Emprunteurs, Catégories et
   Détail. Les montants sont en FCFA et les dates à l'heure de Libreville.
-- Bouton **Imprimer / PDF** sur la page Rapports.
+- Bouton « Imprimer / PDF » sur la page Rapports.
 - La fenêtre « Enregistrer sous » de Windows s'ouvre pour choisir l'emplacement du fichier.
 
 ### Journal d'activité (Administration > Journal d'activité, admin)
@@ -187,7 +187,7 @@ gtvstock.spec  gtvstock-onedir.spec  build.bat
 ```
 
 ### Prérequis de développement
-- Python **3.12**. Le projet utilise `uv` : `uv venv --python 3.12 backend/.venv`.
+- Python 3.12. Le projet utilise `uv` : `uv venv --python 3.12 backend/.venv`.
   À défaut : `py -3.12 -m venv backend\.venv`.
 - Node.js 18 ou plus récent (testé avec Node 24).
 
@@ -241,9 +241,9 @@ Le script enchaîne les étapes suivantes :
    l'installer : `winget install JRSoftware.InnoSetup`.
 
 Résultats :
-- **`dist\GTVStock.exe`** : environ 23 Mo, sans fenêtre console ;
+- `dist\GTVStock.exe` : environ 23 Mo, sans fenêtre console ;
 - `dist\GTVStock\` : environ 47 Mo ;
-- **`dist\GTVStock-Setup-1.1.0.exe`** : l'installateur.
+- `dist\GTVStock-Setup-1.1.0.exe` : l'installateur.
 
 La version vient de `backend/app/__init__.py` (`__version__`). Pour une nouvelle version, mettez-la
 à jour aussi dans `frontend/package.json` et `assets/version_info.txt`.
@@ -254,7 +254,7 @@ La version vient de `backend/app/__init__.py` (`__version__`). Pour une nouvelle
 
 | Sujet | Décision |
 |---|---|
-| Version de Python | **3.12** pour le build. pywebview s'appuie sur pythonnet sous Windows, et 3.12 est la version la mieux supportée par pythonnet et PyInstaller. |
+| Version de Python | 3.12 pour le build. pywebview s'appuie sur pythonnet sous Windows, et 3.12 est la version la mieux supportée par pythonnet et PyInstaller. |
 | Données | `GTVSTOCK_DATA_DIR` si la variable est définie. Sinon `%APPDATA%\GTVStock` pour l'exe, ou `./data` en développement. Rien n'est écrit à côté de l'exe ni dans `sys._MEIPASS`. |
 | WebView2 | Dossier de travail persistant forcé dans `%APPDATA%\GTVStock\webview` (`private_mode=False`). Le mode privé a été écarté : pywebview y efface ce dossier à la fermeture, ce qui prenait plus de 10 s et échouait (fichiers verrouillés). Le jeton de session est stocké en `sessionStorage` : il faut se reconnecter à chaque lancement. |
 | Taille de la fenêtre | 1400×900. Si l'écran est plus petit (ex. 1366×768), la fenêtre s'ouvre maximisée. |
@@ -272,7 +272,7 @@ La version vient de `backend/app/__init__.py` (`__version__`). Pour une nouvelle
 | Rapports | Sans dates, la période couvre les 30 derniers jours. « Retards » compte les prêts de la période rendus après la date prévue ou encore en retard. La durée moyenne porte sur les prêts clôturés. |
 | Outils de développement | `/api/docs` et `POST /api/dev/seed-demo` (admin) n'existent qu'en développement. Ils sont absents de l'exe. |
 | Erreurs | Toutes les réponses d'erreur ont la forme `{ "detail": "message en français" }`, validation 422 comprise. |
-| Journal d'activité | **6e table `journal`**, un écart au schéma à 5 tables validé pour la v1.1. La ligne de journal est écrite dans la même transaction que l'action. Le nom de l'utilisateur est recopié, pour garder une trace lisible même si le compte change. |
+| Journal d'activité | 6e table, `journal` : un écart au schéma à 5 tables validé pour la v1.1. La ligne de journal est écrite dans la même transaction que l'action. Le nom de l'utilisateur est recopié, pour garder une trace lisible même si le compte change. |
 | Mot de passe provisoire | Colonne `utilisateurs.doit_changer_mdp`, ajoutée par la migration légère. À la migration d'une base existante, elle est cochée si l'admin a encore le mot de passe par défaut. |
 | Changement de son mot de passe | `PUT /api/auth/mot-de-passe`, ouvert à tout compte connecté. C'est un assouplissement de R9 (réservé à l'admin dans le cahier des charges). L'ancien mot de passe est exigé. |
 | Blocage de connexion | Compteur en mémoire du processus : 5 échecs en 15 min, blocage 5 min, réponse 429. Il est remis à zéro au redémarrage, ce qui est acceptable pour un poste unique. |
@@ -284,8 +284,9 @@ La version vient de `backend/app/__init__.py` (`__version__`). Pour une nouvelle
 | Téléchargements | `ALLOW_DOWNLOADS` de pywebview, qui ouvre la boîte « Enregistrer sous » native. Le fichier est récupéré avec le jeton, puis enregistré via un lien blob. |
 | Pont bureau | Un `js_api` pywebview ouvre le dossier des données, fait clignoter la barre des tâches (`FlashWindowEx`) et lit la version de WebView2. En développement dans un navigateur, ces actions sont ignorées. |
 | Performance de l'interface | Toutes les pages sauf la connexion sont chargées à la demande (`React.lazy`). Les graphiques (recharts) et les codes-barres sont dans des fichiers séparés : le chargement initial fait environ 320 Ko. |
-| Builds | L'**exe unique** reste le livrable du cahier des charges. La **version dossier** (`gtvstock-onedir.spec`) démarre plus vite, car elle n'a rien à décompresser. L'installateur s'appuie sur elle. |
-| Versions frontend | **react-router-dom 7** (au lieu de la v6 du cahier des charges) et **zod 4** : les versions 6 et 3 avaient des failles signalées par `npm audit` (redirections ouvertes, ReDoS, consommation mémoire). Le code utilise toujours `HashRouter`, et l'API utilisée est identique. `npm audit` : 0 vulnérabilité. |
+| Builds | L'exe unique reste le livrable du cahier des charges. La version dossier (`gtvstock-onedir.spec`) démarre plus vite, car elle n'a rien à décompresser. L'installateur s'appuie sur elle. |
+| Charte graphique | Couleurs tirées du logo Gabon Télévision (bleu roi et bleu ciel), rouge « direct » réservé aux retards et alertes. Polices Barlow et Barlow Condensed embarquées (`@fontsource`, aucun CDN). Les tokens de design sont dans `frontend/src/index.css`, en trois couches (primitives, rôles, composants), et `tailwind.config.ts` les expose sous les noms `brand`, `slate`, `ciel` et `direct`. Les photos et le logo viennent de `frontend/public/images`. `assets/generate_icon.py --force` régénère l'icône de l'exe et le favicon à partir du logo. |
+| Versions frontend | react-router-dom 7 (au lieu de la v6 du cahier des charges) et zod 4 : les versions 6 et 3 avaient des failles signalées par `npm audit` (redirections ouvertes, ReDoS, consommation mémoire). Le code utilise toujours `HashRouter`, et l'API utilisée est identique. `npm audit` : 0 vulnérabilité. |
 
 ---
 

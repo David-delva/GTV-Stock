@@ -204,7 +204,7 @@ export function MaterielDetailPage() {
             <dl className="space-y-3">
               <Info label="Emprunteur">
                 {pret.utilisateur_nom}
-                {pret.utilisateur_service && <span className="text-slate-400"> — {pret.utilisateur_service}</span>}
+                {pret.utilisateur_service && <span className="text-slate-400">, {pret.utilisateur_service}</span>}
               </Info>
               <Info label="Depuis le">{formatDateHeure(pret.date_mouvement)}</Info>
               <Info label="Retour prévu">

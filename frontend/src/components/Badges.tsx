@@ -1,7 +1,8 @@
 import type { EtatMateriel, Mouvement, Role } from "@/types";
 import { LIBELLES_ETAT, LIBELLES_ROLE } from "@/lib/format";
 
-const BASE = "inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold ring-1 ring-inset";
+// Étiquettes rectangulaires (rayon 3 px), cohérentes avec les angles nets de la charte
+const BASE = "inline-flex items-center gap-1 rounded-[3px] px-2 py-0.5 text-xs font-semibold ring-1 ring-inset";
 
 // vert = disponible, orange = en prêt, rouge = retard / hors service, gris = réparation
 const STYLES_ETAT: Record<EtatMateriel, string> = {
@@ -26,8 +27,8 @@ export function BadgeMouvement({ mouvement }: { mouvement: Mouvement }) {
 }
 
 const STYLES_ROLE: Record<Role, string> = {
-  admin: "bg-brand-50 text-brand-800 ring-brand-600/20",
-  magasinier: "bg-sky-50 text-sky-700 ring-sky-600/20",
+  admin: "bg-brand-600 text-white ring-brand-700",
+  magasinier: "bg-ciel-100 text-brand-800 ring-ciel-400/50",
   chef: "bg-violet-50 text-violet-700 ring-violet-600/20",
   employe: "bg-slate-100 text-slate-600 ring-slate-500/20",
 };

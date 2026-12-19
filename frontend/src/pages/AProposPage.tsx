@@ -10,6 +10,7 @@ import { useToast } from "@/components/Toast";
 import { bureau } from "@/lib/bureau";
 import { formatDateHeure, formatTaille } from "@/lib/format";
 import { telecharger } from "@/lib/telecharger";
+import { CartoucheLogo, IMAGES_GTV } from "@/components/LogoGTV";
 
 function Ligne({ label, children }: { label: string; children: ReactNode }) {
   return (
@@ -50,15 +51,21 @@ export function AProposPage() {
     <div className="mx-auto max-w-3xl">
       <EnTetePage titre="À propos" />
 
-      <div className="card mb-5 flex items-center gap-5 p-6">
-        <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-brand-800 text-xl font-black text-white">
-          GTV
+      <div className="card mb-5 overflow-hidden">
+        {/* Siège de Gabon Télévision */}
+        <div className="relative h-44">
+          <img src={IMAGES_GTV.siege} alt="Siège de Gabon Télévision" className="h-full w-full object-cover" draggable={false} />
+          <div className="absolute inset-0 bg-gradient-to-t from-brand-950/70 to-transparent" />
+          <div className="absolute bottom-4 left-0">
+            <CartoucheLogo taille="lg" />
+          </div>
         </div>
-        <div>
+        <div className="filet-gtv h-1" />
+        <div className="p-6">
           <h2 className="text-xl font-bold text-brand-900">
             {data.application} <span className="text-base font-medium text-slate-500">version {data.version}</span>
           </h2>
-          <p className="text-sm text-slate-500">Gestion du matériel du service magasin — Gabon Télévision.</p>
+          <p className="text-sm text-slate-500">Gestion du matériel du service magasin de Gabon Télévision.</p>
           <p className="mt-1 text-xs text-slate-400">
             Fonctionne entièrement sur ce poste : aucune connexion Internet n'est nécessaire.
           </p>

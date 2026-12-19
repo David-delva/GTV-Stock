@@ -128,7 +128,7 @@ export function MaterielForm({ initial, libelleValider, onValider, onAnnuler, ex
         </Champ>
         <Champ label="Catégorie">
           <select className="input" {...register("categorie_id")}>
-            <option value="">— Aucune —</option>
+            <option value="">Aucune</option>
             {categories.map((c) => (
               <option key={c.id} value={c.id}>
                 {c.nom}

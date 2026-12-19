@@ -1,26 +1,32 @@
 import type { Config } from "tailwindcss";
 
+/** Lie une teinte Tailwind à un token primitif de src/index.css (canaux RVB, opacité gérée). */
+const teinte = (nom: string, niveaux: (number | string)[]) =>
+  Object.fromEntries(niveaux.map((n) => [n, `rgb(var(--p-${nom}-${n}) / <alpha-value>)`]));
+
+const ECHELLE = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950];
+
 export default {
   content: ["./index.html", "./src/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
-        brand: {
-          50: "#eef3fb",
-          100: "#d6e1f5",
-          200: "#adc3eb",
-          300: "#7c9ddb",
-          400: "#4f76c6",
-          500: "#2f57aa",
-          600: "#22448d",
-          700: "#1b3772",
-          800: "#152b5c",
-          900: "#0f2148",
-          950: "#091531",
-        },
+        // Bleu GTV (logo) : les classes brand-* existantes suivent la charte
+        brand: teinte("bleu", ECHELLE),
+        // Gris bleutés « encre » à la place des gris neutres
+        slate: teinte("encre", ECHELLE),
+        ciel: teinte("ciel", [100, 300, 400, 500]),
+        direct: teinte("direct", [50, 100, 500, 600, 700]),
       },
       fontFamily: {
-        sans: ['"Segoe UI"', "system-ui", "-apple-system", "Roboto", "Arial", "sans-serif"],
+        sans: ["var(--police-texte)"],
+        display: ["var(--police-titre)"],
+      },
+      borderRadius: {
+        md: "var(--rayon-controle)",
+        lg: "var(--rayon-controle)",
+        xl: "var(--rayon-carte)",
+        "2xl": "var(--rayon-carte)",
       },
     },
   },

@@ -6,7 +6,7 @@ export type FormatEtiquette = "50x30" | "a4";
 
 export const FORMATS_ETIQUETTE: Record<FormatEtiquette, { libelle: string; largeur: number; hauteur: number }> = {
   "50x30": { libelle: "Étiquette 50 × 30 mm (imprimante d'étiquettes)", largeur: 50, hauteur: 30 },
-  a4: { libelle: "Planche A4 — 24 étiquettes 70 × 37 mm", largeur: 70, hauteur: 37 },
+  a4: { libelle: "Planche A4 : 24 étiquettes 70 × 37 mm", largeur: 70, hauteur: 37 },
 };
 
 /** Étiquette d'identification à coller sur le matériel (dimensions en millimètres). */

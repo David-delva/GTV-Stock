@@ -123,7 +123,7 @@ export function GalerieImages({ materielId, reference, modifiable }: Props) {
                 onClick={() => setIndex(i)}
                 className="block w-full overflow-hidden rounded-lg border border-slate-200 hover:ring-2 hover:ring-brand-300"
               >
-                <ImageMateriel materielId={materielId} nom={img.nom} alt={`${reference} — photo ${i + 1}`} className="aspect-square w-full object-cover" />
+                <ImageMateriel materielId={materielId} nom={img.nom} alt={`${reference}, photo ${i + 1}`} className="aspect-square w-full object-cover" />
               </button>
             </li>
           ))}
@@ -132,14 +132,14 @@ export function GalerieImages({ materielId, reference, modifiable }: Props) {
 
       <Modal
         ouvert={courante !== undefined}
-        titre={`${reference} — photo ${(index ?? 0) + 1} / ${images.length}`}
+        titre={`${reference}, photo ${(index ?? 0) + 1} / ${images.length}`}
         onFermer={() => setIndex(null)}
         largeur="lg"
         pied={
           courante && (
             <div className="flex w-full items-center justify-between">
               <span className="text-xs text-slate-400">
-                {tailleLisible(courante.taille)} — ajoutée le {formatDateHeure(courante.ajoute_le)}
+                {tailleLisible(courante.taille)}, ajoutée le {formatDateHeure(courante.ajoute_le)}
               </span>
               <div className="flex gap-2">
                 {modifiable && (

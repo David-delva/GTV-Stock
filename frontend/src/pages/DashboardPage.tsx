@@ -14,28 +14,44 @@ function Carte({
   titre,
   valeur,
   icone,
-  couleur,
+  accent,
+  alerte = false,
   sous,
   lien,
 }: {
   titre: string;
   valeur: number;
   icone: ReactNode;
-  couleur: string;
+  /** Couleur du filet supérieur et de l'icône (classes Tailwind) */
+  accent: string;
+  /** Fond rouge « direct » quand la valeur demande une action */
+  alerte?: boolean;
   sous?: string;
   lien?: string;
 }) {
   const contenu = (
-    <div className={`card flex items-center gap-4 p-5 transition ${lien ? "hover:shadow-md" : ""} ${couleur}`}>
-      <div className="rounded-xl bg-white/70 p-3 ring-1 ring-black/5">{icone}</div>
-      <div>
-        <div className="text-3xl font-bold leading-none">{valeur}</div>
-        <div className="mt-1 text-sm font-medium opacity-80">{titre}</div>
-        {sous && <div className="text-xs opacity-60">{sous}</div>}
+    <div
+      className={`card relative h-full overflow-hidden border-t-4 px-5 pb-4 pt-3 transition-colors ${
+        alerte ? "border-direct-700 bg-direct-600 text-white" : `${accent} ${lien ? "hover:border-x-brand-300 hover:border-b-brand-300" : ""}`
+      }`}
+    >
+      <div className="flex items-start justify-between gap-3">
+        <div className={`titre-section ${alerte ? "text-white" : "text-slate-500"}`}>{titre}</div>
+        <div className={alerte ? "[&_svg]:!text-white" : "opacity-80"}>{icone}</div>
       </div>
+      <div className={`chiffres mt-1 text-[2.75rem] font-semibold leading-none ${alerte ? "text-white" : "text-brand-950"}`}>
+        {valeur}
+      </div>
+      {sous && <div className={`mt-1 text-xs ${alerte ? "text-white/80" : "text-slate-500"}`}>{sous}</div>}
     </div>
   );
-  return lien ? <Link to={lien}>{contenu}</Link> : contenu;
+  return lien ? (
+    <Link to={lien} className="block h-full">
+      {contenu}
+    </Link>
+  ) : (
+    contenu
+  );
 }
 
 export function DashboardPage() {
@@ -72,7 +88,7 @@ export function DashboardPage() {
     <div className="space-y-6">
       <EnTetePage
         titre="Tableau de bord"
-        sousTitre={`Bonjour ${user?.nom_complet ?? ""} — situation du magasin en temps réel.`}
+        sousTitre={`Bonjour ${user?.nom_complet ?? ""}. Voici l'état du magasin.`}
         actions={
           <>
             {import.meta.env.DEV && estAdmin && (
@@ -90,18 +106,19 @@ export function DashboardPage() {
       />
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-6">
-        <Carte titre="Matériels" valeur={data.total} icone={<Package className="h-6 w-6 text-brand-700" />} couleur="text-brand-900" lien="/materiels" />
-        <Carte titre="Disponibles" valeur={data.par_etat.disponible} icone={<PackageCheck className="h-6 w-6 text-emerald-600" />} couleur="bg-emerald-50 text-emerald-900" />
-        <Carte titre="En prêt" valeur={data.par_etat.en_pret} icone={<ArrowLeftRight className="h-6 w-6 text-orange-600" />} couleur="bg-orange-50 text-orange-900" lien="/mouvements?statut=en_cours" />
-        <Carte titre="En réparation" valeur={data.par_etat.en_reparation} icone={<Wrench className="h-6 w-6 text-slate-600" />} couleur="bg-slate-100 text-slate-800" sous={data.par_etat.hors_service ? `+ ${data.par_etat.hors_service} hors service` : undefined} />
+        <Carte titre="Matériels" valeur={data.total} icone={<Package className="h-5 w-5 text-brand-600" />} accent="border-t-brand-600" lien="/materiels" />
+        <Carte titre="Disponibles" valeur={data.par_etat.disponible} icone={<PackageCheck className="h-5 w-5 text-emerald-600" />} accent="border-t-emerald-500" />
+        <Carte titre="En prêt" valeur={data.par_etat.en_pret} icone={<ArrowLeftRight className="h-5 w-5 text-orange-500" />} accent="border-t-orange-400" lien="/mouvements?statut=en_cours" />
+        <Carte titre="En réparation" valeur={data.par_etat.en_reparation} icone={<Wrench className="h-5 w-5 text-slate-500" />} accent="border-t-slate-400" sous={data.par_etat.hors_service ? `+ ${data.par_etat.hors_service} hors service` : undefined} />
         <Carte
-          titre="EN RETARD"
+          titre="En retard"
           valeur={data.nb_retards}
-          icone={<AlarmClock className="h-6 w-6 text-red-600" />}
-          couleur={data.nb_retards > 0 ? "border-red-300 bg-red-600 text-white" : "bg-red-50 text-red-900"}
+          icone={<AlarmClock className="h-5 w-5 text-direct-600" />}
+          accent="border-t-direct-500"
+          alerte={data.nb_retards > 0}
           lien="/mouvements?statut=en_retard"
         />
-        <Carte titre="Sorties du jour" valeur={data.sorties_jour} icone={<LogOut className="h-6 w-6 text-brand-600" />} couleur="text-brand-900" sous={`${data.retours_jour} retour(s) aujourd'hui`} />
+        <Carte titre="Sorties du jour" valeur={data.sorties_jour} icone={<LogOut className="h-5 w-5 text-ciel-500" />} accent="border-t-ciel-400" sous={`${data.retours_jour} retour(s) aujourd'hui`} />
       </div>
 
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
@@ -142,7 +159,7 @@ export function DashboardPage() {
                     <div className="truncate text-sm text-slate-500">{r.materiel_designation}</div>
                     <div className="text-sm text-slate-700">
                       {r.utilisateur_nom}
-                      {r.utilisateur_service && <span className="text-slate-400"> — {r.utilisateur_service}</span>}
+                      {r.utilisateur_service && <span className="text-slate-400">, {r.utilisateur_service}</span>}
                     </div>
                   </button>
                 </li>

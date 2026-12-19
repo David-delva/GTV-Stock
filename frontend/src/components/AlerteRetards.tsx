@@ -66,7 +66,7 @@ export function AlerteRetards() {
           <li key={m.id} className="flex items-start justify-between gap-3 py-2 text-sm">
             <div>
               <div className="font-medium text-slate-800">
-                {m.materiel_reference} <span className="font-normal text-slate-500">— {m.materiel_designation}</span>
+                {m.materiel_reference} <span className="font-normal text-slate-500">· {m.materiel_designation}</span>
               </div>
               <div className="text-slate-600">
                 {m.utilisateur_nom}

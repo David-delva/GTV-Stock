@@ -37,7 +37,7 @@ export function ImpressionEtiquettes({ ouvert, materiels, onFermer }: Props) {
     <>
       <Modal
         ouvert={ouvert}
-        titre={materiels.length === 1 ? `Étiquette — ${materiels[0].reference}` : `Étiquettes (${imprimables.length} matériels)`}
+        titre={materiels.length === 1 ? `Étiquette ${materiels[0].reference}` : `Étiquettes (${imprimables.length} matériels)`}
         onFermer={onFermer}
         largeur="md"
         pied={

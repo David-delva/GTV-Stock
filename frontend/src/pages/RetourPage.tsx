@@ -108,7 +108,7 @@ export function RetourPage() {
           <Link to={`/materiels/${mv.materiel_id}`} className="text-brand-700 hover:underline">
             {mv.materiel_reference}
           </Link>{" "}
-          — {mv.materiel_designation}
+          · {mv.materiel_designation}
         </Ligne>
         <Ligne label="Emprunteur">
           {mv.utilisateur_nom}
@@ -171,7 +171,7 @@ export function RetourPage() {
         danger={etat !== "bon"}
         message={
           <>
-            Retour de <strong>{mv.materiel_reference}</strong> rendu par <strong>{mv.utilisateur_nom}</strong> —
+            Retour de <strong>{mv.materiel_reference}</strong> rendu par <strong>{mv.utilisateur_nom}</strong>,
             état : <strong>{libelleEtatRetour(etat)}</strong>.
             {etat !== "bon" && " Le matériel passera « en réparation »."}
           </>
