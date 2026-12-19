@@ -12,13 +12,11 @@ raccourcis et désinstallation.
 La version 1.1.0 ajoute : sauvegardes automatiques, journal d'activité, sécurité des comptes, exports
 Excel, bon de sortie imprimable, inventaire par scan, alertes de retard, date de sortie saisissable.
 
----
-
 ## 1. Utilisation (poste du magasin)
 
 ### Prérequis
 - Windows 10 ou 11, 64 bits.
-- **Microsoft Edge WebView2 Runtime**. Il est déjà installé sur Windows 11 et sur la plupart des
+- Microsoft Edge WebView2 Runtime. Il est déjà installé sur Windows 11 et sur la plupart des
   Windows 10 à jour. S'il manque, l'application l'indique au démarrage et propose d'ouvrir la page
   officielle de téléchargement : <https://developer.microsoft.com/fr-fr/microsoft-edge/webview2/>
   (choisir « Evergreen Bootstrapper » ou « Evergreen Standalone Installer »).
@@ -26,13 +24,13 @@ Excel, bon de sortie imprimable, inventaire par scan, alertes de retard, date de
 ### Lancement
 Deux façons d'installer, au choix :
 
-- **Installateur (recommandé)** : lancer `GTVStock-Setup-1.1.0.exe`. Par défaut, l'installation se
+- Installateur (recommandé) : lancer `GTVStock-Setup-1.1.0.exe`. Par défaut, l'installation se
   fait pour l'utilisateur courant, sans droits administrateur, dans
   `%LOCALAPPDATA%\Programs\GTV Stock`. L'assistant propose aussi une installation pour tous les
   utilisateurs. Il crée les raccourcis menu Démarrer (et Bureau en option). Le démarrage est plus
   rapide (3 à 6 s) car rien n'est décompressé. La désinstallation (Paramètres > Applications)
   **ne supprime pas les données**.
-- **Exe unique** : copier `GTVStock.exe` où vous voulez et double-cliquer. Chaque lancement prend
+- Exe unique : copier `GTVStock.exe` où vous voulez et double-cliquer. Chaque lancement prend
   environ 7 à 10 s, car l'exécutable décompresse d'abord ses composants dans un dossier
   temporaire.
 
@@ -48,18 +46,18 @@ Propriétés > Détails de l'exe.
 |----------------|--------------|----------------|
 | `admin@gtv.ga` | `Admin@2026` | Administrateur |
 
-> ⚠️ **À la première connexion, l'application impose de changer ce mot de passe** (page
+> **À la première connexion, l'application impose de changer ce mot de passe** (page
 > « Mon compte »). Aucun autre écran n'est accessible avant. Créez ensuite les comptes des
 > magasiniers et des chefs dans Utilisateurs.
 
 ### Sécurité des comptes
-- **Mot de passe** : 8 caractères minimum, avec au moins une lettre et un chiffre. Chacun change le
+- Mot de passe : 8 caractères minimum, avec au moins une lettre et un chiffre. Chacun change le
   sien depuis « Mon compte » (clic sur son nom en haut à droite).
 - Quand l'admin crée un compte ou réinitialise un mot de passe, l'utilisateur doit le changer à sa
   prochaine connexion.
-- **Blocage** : après 5 mots de passe erronés en 15 minutes, l'adresse e-mail est bloquée
+- Blocage : après 5 mots de passe erronés en 15 minutes, l'adresse e-mail est bloquée
   5 minutes. Le blocage est inscrit au journal d'activité.
-- **Déconnexion automatique** après 30 minutes sans activité (souris ou clavier). Un message
+- Déconnexion automatique après 30 minutes sans activité (souris ou clavier). Un message
   l'explique sur la page de connexion.
 
 ### Où sont les données ?
@@ -80,16 +78,16 @@ version ou qu'on désinstalle. Le bouton « Ouvrir le dossier des données » de
 ouvre ce dossier dans l'Explorateur.
 
 ### Sauvegardes (Administration > Sauvegardes, admin)
-- **Automatique** : une sauvegarde est faite environ 20 s après le démarrage si la dernière a plus
+- Automatique : une sauvegarde est faite environ 20 s après le démarrage si la dernière a plus
   de 24 h, puis vérifiée toutes les heures tant que l'application reste ouverte. Les 30 plus
   récentes sont conservées.
-- **Manuelle** : bouton « Sauvegarder maintenant ». Les sauvegardes manuelles ne sont jamais
+- Manuelle : bouton « Sauvegarder maintenant ». Les sauvegardes manuelles ne sont jamais
   supprimées automatiquement.
 - Une sauvegarde est un fichier `gtvstock_AAAAMMJJ_HHMMSS_<type>.zip`. Il contient la base (copie
   cohérente faite même pendant l'utilisation), les photos et un `manifest.json`.
-- **Exporter** : copie la sauvegarde où vous voulez (clé USB, disque réseau). À faire
+- Exporter : copie la sauvegarde où vous voulez (clé USB, disque réseau). À faire
   régulièrement : une sauvegarde restée sur le poste ne protège pas contre une panne du disque.
-- **Restaurer** (depuis la liste ou depuis un fichier `.zip`) : il faut taper `RESTAURER` pour
+- Restaurer (depuis la liste ou depuis un fichier `.zip`) : il faut taper `RESTAURER` pour
   confirmer. Une sauvegarde de sécurité de l'état actuel est faite avant. Toutes les sessions
   sont ensuite fermées et chacun doit se reconnecter. Une sauvegarde d'une version plus ancienne
   est mise à jour automatiquement.
@@ -98,16 +96,16 @@ ouvre ce dossier dans l'Explorateur.
 
 | Action | Admin | Magasinier | Chef | Emprunteur |
 |---|:-:|:-:|:-:|:-:|
-| Se connecter, consulter le catalogue, les mouvements et les statistiques | ✅ | ✅ | ✅ | ❌ |
-| Créer ou modifier du matériel et des catégories | ✅ | ✅ | ❌ | ❌ |
-| Supprimer un matériel | ✅ | ❌ | ❌ | ❌ |
-| Enregistrer une sortie ou un retour | ✅ | ✅ | ❌ | ❌ |
-| Créer ou modifier un emprunteur | ✅ | ✅ | ❌ | ❌ |
-| Exporter en Excel, imprimer un bon ou un rapport | ✅ | ✅ | ✅ | ❌ |
-| Mener un inventaire (démarrer, scanner, clôturer) | ✅ | ✅ | consultation | ❌ |
-| Gérer les comptes et réinitialiser les mots de passe | ✅ | ❌ | ❌ | ❌ |
-| Journal d'activité, sauvegardes et restauration | ✅ | ❌ | ❌ | ❌ |
-| Changer son propre mot de passe | ✅ | ✅ | ✅ | ❌ |
+| Se connecter, consulter le catalogue, les mouvements et les statistiques | oui | oui | oui | non |
+| Créer ou modifier du matériel et des catégories | oui | oui | non | non |
+| Supprimer un matériel | oui | non | non | non |
+| Enregistrer une sortie ou un retour | oui | oui | non | non |
+| Créer ou modifier un emprunteur | oui | oui | non | non |
+| Exporter en Excel, imprimer un bon ou un rapport | oui | oui | oui | non |
+| Mener un inventaire (démarrer, scanner, clôturer) | oui | oui | consultation | non |
+| Gérer les comptes et réinitialiser les mots de passe | oui | non | non | non |
+| Journal d'activité, sauvegardes et restauration | oui | non | non | non |
+| Changer son propre mot de passe | oui | oui | oui | non |
 
 Les emprunteurs (journalistes, cadreurs, techniciens) n'ont pas de compte. Ils sont seulement
 enregistrés dans l'onglet Emprunteurs.
@@ -133,15 +131,15 @@ envoie « Entrée » et la fiche du matériel s'ouvre directement. La page « En
 accepte aussi le scan, tout comme l'inventaire.
 
 ### Sorties, bons et retards
-- **Date de sortie** : préremplie avec l'heure actuelle. On peut la modifier pour enregistrer après
+- Date de sortie : préremplie avec l'heure actuelle. On peut la modifier pour enregistrer après
   coup une sortie oubliée, jusqu'à 90 jours en arrière, mais jamais dans le futur. La date de retour
   prévue doit être postérieure à la date de sortie. Une sortie antidatée est signalée dans le
   journal (« saisie a posteriori »).
-- **Bon de sortie** (A4, numéro `S-000123`) : à signer par le magasinier et l'emprunteur. Le bas du
+- Bon de sortie (A4, numéro `S-000123`) : à signer par le magasinier et l'emprunteur. Le bas du
   bon est prévu pour le retour. Il est proposé juste après l'enregistrement d'une sortie. On le
   retrouve aussi sur la fiche du matériel (prêt en cours), sur la page de retour et dans la liste
   des mouvements (icône bon). Pour un PDF, choisissez l'imprimante « Microsoft Print to PDF ».
-- **Retards** : le menu Mouvements affiche un badge rouge avec le nombre de prêts en retard. À la
+- Retards : le menu Mouvements affiche un badge rouge avec le nombre de prêts en retard. À la
   première ouverture après connexion, une fenêtre liste les emprunteurs en retard et leurs
   téléphones. Le bouton de la barre des tâches clignote. La liste est mise à jour chaque minute.
 
@@ -172,8 +170,6 @@ Le journal enregistre qui a fait quoi et quand :
 On peut le filtrer par période, utilisateur, action ou mot-clé. Un clic sur une ligne affiche le
 détail.
 
----
-
 ## 2. Développement
 
 ### Arborescence
@@ -187,50 +183,56 @@ gtvstock.spec  gtvstock-onedir.spec  build.bat
 ```
 
 ### Prérequis de développement
-- Python 3.12. Le projet utilise `uv` : `uv venv --python 3.12 backend/.venv`.
+- Python 3.12. Le projet utilise `uv` : `uv venv --python 3.12 backend\.venv`.
   À défaut : `py -3.12 -m venv backend\.venv`.
 - Node.js 18 ou plus récent (testé avec Node 24).
 
-### Installation
-```bash
-# Backend
-uv venv --python 3.12 backend/.venv
-uv pip install --python backend/.venv/Scripts/python.exe -r backend/requirements.txt
-#   (Linux/macOS : backend/.venv/bin/python)
+Les commandes ci-dessous sont pour l'invite de commandes Windows (cmd) ou PowerShell :
+les chemins s'écrivent avec `\`. Dans `cmd`, `.venv/Scripts/python` provoque l'erreur
+« '.venv' n'est pas reconnu en tant que commande interne ».
 
-# Frontend
+### Installation
+```bat
+REM Backend
+uv venv --python 3.12 backend\.venv
+uv pip install --python backend\.venv\Scripts\python.exe -r backend\requirements.txt
+REM (Linux/macOS : backend/.venv/bin/python)
+
+REM Frontend
 cd frontend && npm ci
 ```
 
 ### Lancer en développement (2 terminaux)
-```bash
-# Terminal 1 : API sur http://127.0.0.1:8000. Les données vont dans ./data (surcharge : GTVSTOCK_DATA_DIR)
+```bat
+REM Terminal 1 : API sur http://127.0.0.1:8000. Les données vont dans ./data (surcharge : GTVSTOCK_DATA_DIR)
 cd backend
-.venv/Scripts/python -m uvicorn app.main:app --reload --port 8000
+.venv\Scripts\python -m uvicorn app.main:app --reload --port 8000
 
-# Terminal 2 : interface sur http://localhost:5173 (le proxy /api renvoie vers le port 8000, pas de CORS)
+REM Terminal 2 : interface sur http://localhost:5173 (le proxy /api renvoie vers le port 8000, pas de CORS)
 cd frontend
 npm run dev
 ```
 - Données de démonstration (15 matériels, comptes `magasin@gtv.ga` / `Magasin@2026` et
   `chef@gtv.ga` / `Chef@2026`, 10 emprunteurs, 3 prêts dont 1 en retard) :
-  `cd backend && .venv/Scripts/python -m app.seed --demo`. On peut aussi utiliser le bouton
+  `cd backend && .venv\Scripts\python -m app.seed --demo`. On peut aussi utiliser le bouton
   « Charger les données de démo » du tableau de bord, visible en développement pour l'admin.
 - Documentation de l'API en développement : <http://127.0.0.1:8000/api/docs>.
-- Fenêtre native en développement : `cd backend && .venv/Scripts/python desktop.py`.
+- Fenêtre native en développement : `cd backend && .venv\Scripts\python desktop.py`.
   Cette commande sert `frontend/dist` : lancez `npm run build` avant.
 
 ### Tests
-```bash
-cd backend && .venv/Scripts/python -m pytest     # 92 tests, base SQLite temporaire
-cd frontend && npm run build                     # vérification TypeScript stricte + build
+```bat
+REM 92 tests, base SQLite temporaire
+cd backend && .venv\Scripts\python -m pytest
+REM Vérification TypeScript stricte + build (depuis le dossier du projet)
+cd frontend && npm run build
 ```
 
 ### Construire l'exécutable (Windows)
 ```bat
 build.bat
 ```
-Le script enchaîne les étapes suivantes :
+`build.bat` enchaîne 7 étapes :
 1. création du venv si absent ;
 2. génération de l'icône ;
 3. tests pytest ;
@@ -248,8 +250,6 @@ Résultats :
 La version vient de `backend/app/__init__.py` (`__version__`). Pour une nouvelle version, mettez-la
 à jour aussi dans `frontend/package.json` et `assets/version_info.txt`.
 
----
-
 ## 3. Décisions techniques
 
 | Sujet | Décision |
@@ -263,8 +263,8 @@ La version vient de `backend/app/__init__.py` (`__version__`). Pour une nouvelle
 | Dates | Stockées en UTC (type `UTCDateTime`) et affichées en Africa/Libreville (UTC+1, sans heure d'été). Le paquet `tzdata` est embarqué. Le formulaire de sortie interprète l'heure saisie comme heure de Libreville. |
 | Retour prévu par défaut | Aujourd'hui à 18:00. S'il est déjà plus de 18 h : demain à 18:00, car le backend refuse une date passée. |
 | Code-barre | Vide = non renseigné (`NULL`). L'unicité et la recherche ignorent la casse. |
-| Références et codes-barres | Une colonne `prefixe` a été ajoutée à `categories` (unique). La table n'est pas renommée et le schéma reste à 5 tables. Une **migration légère** au démarrage ajoute la colonne aux bases existantes (`ALTER TABLE … ADD COLUMN`) et attribue les préfixes manquants. Un index unique est posé sur `materiels.reference`. La série suit le plus grand numéro existant + 1, sur 3 chiffres minimum. Si deux créations simultanées tombent sur le même numéro, la référence est recalculée. Le code-barre généré est un EAN-13 de la plage GS1 « 20 », réservée à l'usage interne : `20` + identifiant du matériel sur 10 chiffres + chiffre de contrôle. Les codes saisis à la main restent libres : un code EAN-13 valide s'imprime en EAN-13, les autres en Code 128. Le dessin du code-barre est fait par `jsbarcode`, inclus dans l'application (fonctionne hors ligne). |
-| Photos des matériels | Jusqu'à 10 photos par matériel, en JPEG, PNG ou WebP, 5 Mo maximum chacune. Le format est vérifié d'après le contenu du fichier, pas d'après son extension. Les photos sont des fichiers dans `images\<id_matériel>\` du dossier de données : pas de nouvelle table, le schéma reste à 5 tables. L'envoi se fait en corps binaire brut (`POST /api/materiels/{id}/images`), sans multipart, donc sans dépendance supplémentaire. Les photos sont servies uniquement aux utilisateurs connectés. Elles s'ajoutent dès la création du matériel ou plus tard depuis sa fiche. Supprimer un matériel supprime ses photos. |
+| Références et codes-barres | Une colonne `prefixe` a été ajoutée à `categories` (unique). La table n'est pas renommée et le schéma reste à 5 tables. Une migration légère au démarrage ajoute la colonne aux bases existantes (`ALTER TABLE … ADD COLUMN`) et attribue les préfixes manquants. Un index unique est posé sur `materiels.reference`. La série suit le plus grand numéro existant + 1, sur 3 chiffres minimum. Si deux créations simultanées tombent sur le même numéro, la référence est recalculée. Le code-barre généré est un EAN-13 de la plage GS1 « 20 », réservée à l'usage interne : `20` + identifiant du matériel sur 10 chiffres + chiffre de contrôle. Les codes saisis à la main restent libres : un code EAN-13 valide s'imprime en EAN-13, les autres en Code 128. Le dessin du code-barre est fait par `jsbarcode`, inclus dans l'application (fonctionne hors ligne). |
+| Photos des matériels | Jusqu'à 10 photos par matériel, en JPEG, PNG ou WebP, 5 Mo maximum chacune. Le format est vérifié d'après le contenu du fichier, pas d'après son extension. Les photos sont des fichiers dans `images\<id_matériel>\` du dossier de données, sans nouvelle table. L'envoi se fait en corps binaire brut (`POST /api/materiels/{id}/images`), sans multipart, donc sans dépendance supplémentaire. Les photos sont servies uniquement aux utilisateurs connectés. Elles s'ajoutent dès la création du matériel ou plus tard depuis sa fiche. Supprimer un matériel supprime ses photos. |
 | Changement d'état manuel | `disponible`, `en_reparation` et `hors_service` seulement. `en_pret` n'est posé que par une sortie, et un matériel en prêt ne change d'état que par son retour. |
 | Comptes | Un compte « employé » ne peut jamais se connecter. Un compte avec connexion exige un e-mail et un mot de passe (8 caractères minimum, 72 octets maximum à cause de la limite bcrypt). L'admin ne peut ni se désactiver ni changer son propre rôle. |
 | Désactivation | Un utilisateur désactivé ne peut plus emprunter. Son historique est conservé : il n'y a pas de suppression d'utilisateur. |
@@ -278,8 +278,8 @@ La version vient de `backend/app/__init__.py` (`__version__`). Pour une nouvelle
 | Blocage de connexion | Compteur en mémoire du processus : 5 échecs en 15 min, blocage 5 min, réponse 429. Il est remis à zéro au redémarrage, ce qui est acceptable pour un poste unique. |
 | SQLite | `journal_mode=WAL` et `synchronous=NORMAL`, pour des lectures pendant les écritures et moins d'accès disque. Des index ont été ajoutés sur l'état, la catégorie, les dates de retour et la session d'inventaire. |
 | Sauvegardes | Copie par l'API `backup` de sqlite3 : elle est cohérente même pendant l'utilisation. La restauration vérifie le manifeste, `PRAGMA integrity_check` et les tables, puis fait une sauvegarde de sécurité, remplace la base et régénère la clé `.secret` : toutes les sessions sont invalidées. La rotation (30) ne touche ni aux sauvegardes manuelles ni à celles de sécurité. `GTVSTOCK_AUTO_SAUVEGARDE=0` désactive l'automatique (tests). |
-| Inventaire | La table `inventaires` existante suffit. Une session est une `reference_session` (`INV-AAAAMMJJ-HHMM`). Elle reste ouverte tant que le journal n'a pas d'entrée `INVENTAIRE_CLOTURE` pour elle : pas de 7e table. |
-| Exports | `openpyxl` (pur Python, embarqué). Le PDF passe par l'impression Windows : pas de moteur PDF embarqué. |
+| Inventaire | La table `inventaires` existante suffit. Une session est une `reference_session` (`INV-AAAAMMJJ-HHMM`). Elle reste ouverte tant que le journal n'a pas d'entrée `INVENTAIRE_CLOTURE` pour elle, ce qui évite une 7e table. |
+| Exports | `openpyxl` (pur Python, embarqué). Le PDF passe par l'impression de Windows, sans moteur PDF embarqué. |
 | Date de sortie | `date_sortie` est facultative : par défaut, c'est maintenant. Elle peut aller jusqu'à 1 min dans le futur (décalage d'horloge) et 90 jours dans le passé. Elle doit être postérieure au dernier retour du matériel. |
 | Téléchargements | `ALLOW_DOWNLOADS` de pywebview, qui ouvre la boîte « Enregistrer sous » native. Le fichier est récupéré avec le jeton, puis enregistré via un lien blob. |
 | Pont bureau | Un `js_api` pywebview ouvre le dossier des données, fait clignoter la barre des tâches (`FlashWindowEx`) et lit la version de WebView2. En développement dans un navigateur, ces actions sont ignorées. |
@@ -287,8 +287,6 @@ La version vient de `backend/app/__init__.py` (`__version__`). Pour une nouvelle
 | Builds | L'exe unique reste le livrable du cahier des charges. La version dossier (`gtvstock-onedir.spec`) démarre plus vite, car elle n'a rien à décompresser. L'installateur s'appuie sur elle. |
 | Charte graphique | Couleurs tirées du logo Gabon Télévision (bleu roi et bleu ciel), rouge « direct » réservé aux retards et alertes. Polices Barlow et Barlow Condensed embarquées (`@fontsource`, aucun CDN). Les tokens de design sont dans `frontend/src/index.css`, en trois couches (primitives, rôles, composants), et `tailwind.config.ts` les expose sous les noms `brand`, `slate`, `ciel` et `direct`. Les photos et le logo viennent de `frontend/public/images`. `assets/generate_icon.py --force` régénère l'icône de l'exe et le favicon à partir du logo. |
 | Versions frontend | react-router-dom 7 (au lieu de la v6 du cahier des charges) et zod 4 : les versions 6 et 3 avaient des failles signalées par `npm audit` (redirections ouvertes, ReDoS, consommation mémoire). Le code utilise toujours `HashRouter`, et l'API utilisée est identique. `npm audit` : 0 vulnérabilité. |
-
----
 
 ## 4. Phase 2 (non développée, terrain préparé)
 - Étiquettes QR codes (qrcode + Pillow).

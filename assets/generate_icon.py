@@ -1,8 +1,10 @@
-"""Génère assets/icon.ico (icône de l'exe) et frontend/public/favicon.ico à partir du logo GTV.
+"""Génère les icônes à partir du logo GTV (frontend/public/images/Logo_GabonTV.png).
 
-Le logo officiel (frontend/public/images/Logo_GabonTV.png) est posé sur un carré blanc aux
-angles arrondis, pour rester lisible sur une barre des tâches sombre. Sans le logo, une icône
-de secours « GTV » est dessinée.
+- assets/icon.ico (icône de l'exe) : logo sur un carré blanc aux angles arrondis, pour rester
+  lisible sur une barre des tâches sombre.
+- frontend/public/favicon.ico et favicon.png (onglet, barre d'adresse) : le logo seul, sur fond
+  transparent, centré dans un carré.
+Sans le logo, une icône de secours « GTV » est dessinée.
 
 Usage : python assets/generate_icon.py [--force]
 """
@@ -16,6 +18,7 @@ from PIL import Image, ImageDraw, ImageFont
 RACINE = Path(__file__).resolve().parent.parent
 ICON_PATH = RACINE / "assets" / "icon.ico"
 FAVICON_PATH = RACINE / "frontend" / "public" / "favicon.ico"
+FAVICON_PNG_PATH = RACINE / "frontend" / "public" / "favicon.png"
 LOGO_PATH = RACINE / "frontend" / "public" / "images" / "Logo_GabonTV.png"
 TAILLES = [(16, 16), (24, 24), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)]
 
@@ -39,11 +42,11 @@ def _fond(taille: int, couleur: tuple[int, int, int, int]) -> Image.Image:
     return img
 
 
-def dessiner_depuis_logo(taille: int = 256) -> Image.Image:
-    img = _fond(taille, BLANC)
+def dessiner_depuis_logo(taille: int = 256, fond: bool = True) -> Image.Image:
+    img = _fond(taille, BLANC) if fond else Image.new("RGBA", (taille, taille), (0, 0, 0, 0))
     logo = Image.open(LOGO_PATH).convert("RGBA")
     logo = logo.crop(logo.getbbox())  # retire les marges transparentes
-    cote = int(taille * 0.84)
+    cote = int(taille * (0.84 if fond else 1.0))
     logo.thumbnail((cote, cote), Image.Resampling.LANCZOS)
     img.alpha_composite(logo, ((taille - logo.width) // 2, (taille - logo.height) // 2))
     return img
@@ -64,9 +67,14 @@ def generer(force: bool = False) -> Path:
     if ICON_PATH.exists() and not force:
         print(f"Icône déjà présente : {ICON_PATH}")
         return ICON_PATH
-    img = dessiner_depuis_logo(256) if LOGO_PATH.exists() else dessiner_secours(256)
-    for chemin in (ICON_PATH, FAVICON_PATH):
-        img.save(chemin, format="ICO", sizes=TAILLES)
+    if LOGO_PATH.exists():
+        icone, favicon = dessiner_depuis_logo(256), dessiner_depuis_logo(256, fond=False)
+    else:
+        icone = favicon = dessiner_secours(256)
+    icone.save(ICON_PATH, format="ICO", sizes=TAILLES)
+    favicon.save(FAVICON_PATH, format="ICO", sizes=TAILLES)
+    favicon.save(FAVICON_PNG_PATH, format="PNG")
+    for chemin in (ICON_PATH, FAVICON_PATH, FAVICON_PNG_PATH):
         print(f"Icône générée : {chemin}")
     return ICON_PATH
 
